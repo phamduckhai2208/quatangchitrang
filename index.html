@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quà tặng Chị yêu</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1a1a2e;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            z-index: 100;
+            width: 320px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 20px 0;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-align: center;
+        }
+
+        #btn-open {
+            padding: 12px 30px;
+            border-radius: 25px;
+            border: none;
+            background: #ff4757;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #secret-content {
+            display: none; /* Ẩn lúc đầu */
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="box">
+        <div id="login-form">
+            <h2>🔑 Nhập Pass</h2>
+            <p style="font-size: 0.8rem; opacity: 0.7;">(Gợi ý: phamthuytrang)</p>
+            <input type="password" id="passInput" placeholder="Mật khẩu là gì...">
+            <br>
+            <button id="btn-open" onclick="checkPass()">MỞ QUÀ</button>
+        </div>
+
+        <div id="secret-content">
+            <h1 style="color: #ff4757;">Happy Birthday! 🎂</h1>
+            <p>Chúc chị Trang sinh nhật vui vẻ, sớm mua được Oto cho em đi ké nhé!</p>
+            <p style="font-weight: bold;">- Từ Khải ❤️ -</p>
+        </div>
+    </div>
+
+    <script>
+        function checkPass() {
+            // Lấy giá trị từ ô input
+            const pass = document.getElementById('passInput').value.toLowerCase().trim();
+            
+            console.log("Mật khẩu đã nhập: " + pass); // Dòng này để debug xem bạn nhập gì
+
+            if (pass === 'phamthuytrang') {
+                // 1. Ẩn form nhập
+                document.getElementById('login-form').style.display = 'none';
+                
+                // 2. Hiện nội dung bí mật
+                document.getElementById('secret-content').style.display = 'block';
+                
+                // 3. Đổi màu nền cho ảo diệu
+                document.body.style.background = "#2f3542";
+                
+                // 4. Bắn pháo hoa
+                startFireworks();
+            } else {
+                alert("Sai mật khẩu rồi bà chị ơi! Thử lại xem nào 😜");
+            }
+        }
+
+        function startFireworks() {
+            setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                const colors = ['#ff4757', '#2ed573', '#1e90ff', '#eccc68', '#ff7f50'];
+                
+                for(let i=0; i<15; i++) {
+                    const p = document.createElement('div');
+                    p.classList.add('particle');
+                    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    p.style.left = x + 'px';
+                    p.style.top = y + 'px';
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 8 + 2;
+                    const vx = Math.cos(angle) * speed;
+                    const vy = Math.sin(angle) * speed;
+                    
+                    document.body.appendChild(p);
+                    
+                    let opacity = 1;
+                    const move = setInterval(() => {
+                        p.style.left = parseFloat(p.style.left) + vx + 'px';
+                        p.style.top = parseFloat(p.style.top) + vy + 'px';
+                        opacity -= 0.03;
+                        p.style.opacity = opacity;
+                        if(opacity <= 0) {
+                            clearInterval(move);
+                            p.remove();
+                        }
+                    }, 20);
+                }
+            }, 400);
+        }
+    </script>
+</body>
+</html>
